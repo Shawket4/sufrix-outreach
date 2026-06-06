@@ -1,0 +1,758 @@
+import type { Cafe } from '../types';
+
+/**
+ * Sufrix outreach dataset — Cairo & Giza specialty cafés.
+ *
+ * Coordinates are NEIGHBORHOOD-ACCURATE — they place each café in the right
+ * area but are not pinpoint-accurate. Drag pins or edit lat/lng to refine.
+ *
+ * Tiering convention (suggested outreach priority):
+ *   1 = independent or small-chain (≤3 branches), specialty focus,
+ *       active social media — best first conversations
+ *   2 = larger chains 4–8 branches OR cafe-restaurant with coffee focus
+ *   3 = mass chains / restaurants with coffee menus
+ *
+ * Tier is overridable from the UI (custom tier per cafe).
+ */
+export const CAFES: Cafe[] = [
+
+  // ==========================================================================
+  // ZAMALEK (Cairo Governorate)
+  // ==========================================================================
+  {
+    id: 'sip-zamalek', name: 'Sip - Zamalek', nameAr: 'سيپ - الزمالك',
+    chainId: 'sip', isHq: true,
+    governorate: 'Cairo', district: 'Zamalek',
+    address: '18 Kamal Khaleel, Omar Al Khayam, Zamalek',
+    lat: 30.0628, lng: 31.2206,
+    instagram: 'sip_eg', type: 'specialty', tier: 1,
+    notes: 'Lebanese-inspired. Single-origin Guatemala & Ethiopia.',
+  },
+  {
+    id: 'cova-zamalek', name: 'COVA Coffee Store', nameAr: 'كوفا',
+    governorate: 'Cairo', district: 'Zamalek',
+    address: '16 Mohammed Thakeb, Abu Al Feda, Zamalek',
+    lat: 30.0691, lng: 31.2197,
+    instagram: 'covastore.eg', type: 'specialty', tier: 1,
+    notes: 'Tiny — 3-4 tables. Famous flat white & Spanish latte.',
+  },
+  {
+    id: 'antique-khana', name: 'Antique Khana', nameAr: 'أنتيك خانة',
+    governorate: 'Cairo', district: 'Zamalek',
+    address: '8 Brazil Street, Zamalek',
+    lat: 30.0691, lng: 31.2174,
+    type: 'cafe-bistro', tier: 2,
+    notes: 'Vintage furnishings, jazz, sells antiques.',
+  },
+  {
+    id: 'social-zamalek', name: 'Social Specialty - Zamalek', nameAr: 'سوشيال - الزمالك',
+    chainId: 'social-specialty',
+    governorate: 'Cairo', district: 'Zamalek',
+    address: '9 Brazil Street, Zamalek',
+    lat: 30.0689, lng: 31.2178,
+    instagram: 'socialspeciality', type: 'specialty', tier: 1,
+  },
+  {
+    id: 'blackstone-zamalek', name: 'Blackstone Roasters', nameAr: 'بلاكستون',
+    governorate: 'Cairo', district: 'Zamalek',
+    address: 'Zamalek (multiple residential blocks)',
+    lat: 30.0671, lng: 31.2192,
+    instagram: 'blackstoneroasters', type: 'roaster', tier: 1,
+    notes: 'Roaster — dark roasts & decaf focus.',
+  },
+  {
+    id: 'amor-perfecto', name: 'Amor Perfecto', nameAr: 'آمور برفكتو',
+    governorate: 'Cairo', district: 'Zamalek',
+    address: 'Zamalek (residential)',
+    lat: 30.0648, lng: 31.2188,
+    instagram: 'amorperfectocoffee.eg', type: 'specialty', tier: 1,
+    notes: 'Small. ~4 tables. Salted caramel latte loved.',
+  },
+  {
+    id: 'espresso-lab-zamalek', name: 'Espresso Lab - Zamalek', nameAr: 'إسپريسو لاب',
+    governorate: 'Cairo', district: 'Zamalek',
+    address: 'Zamalek',
+    lat: 30.0612, lng: 31.2199,
+    instagram: 'espressolab.eg', type: 'specialty', tier: 1,
+    notes: 'Six bean choices, customizable brews. Trendy.',
+  },
+  {
+    id: 'haven-roasters', name: 'Haven Roasters', nameAr: 'هايڤن',
+    governorate: 'Cairo', district: 'Zamalek',
+    address: 'Hilton Zamalek, 21 Mohamed Mazhar',
+    lat: 30.0641, lng: 31.2220,
+    instagram: 'havenroasters', website: 'haven-roasters.com',
+    type: 'roaster', tier: 1,
+    notes: '7am–1am. Brunch/breakfast + coffee. Hotel location.',
+  },
+  {
+    id: 'kavun-zamalek', name: 'KAVUN Specialty Coffee', nameAr: 'كاڤون',
+    governorate: 'Cairo', district: 'Zamalek',
+    address: 'Zamalek',
+    lat: 30.0698, lng: 31.2185,
+    instagram: 'kavun.eg', type: 'specialty', tier: 1,
+  },
+  {
+    id: 'granita-zamalek', name: 'Granita', nameAr: 'گرانيتا',
+    governorate: 'Cairo', district: 'Zamalek',
+    address: 'Next to All Saints Cathedral, Zamalek',
+    lat: 30.0570, lng: 31.2218,
+    instagram: 'granita.eg', type: 'cafe-bistro', tier: 2,
+    notes: '1930s grand-café concept. Indoor + outdoor.',
+  },
+  {
+    id: 'eish-malh-zamalek', name: 'Eish & Malh - Zamalek', nameAr: 'عيش وملح',
+    chainId: 'eish-malh',
+    governorate: 'Cairo', district: 'Zamalek',
+    address: 'Zamalek',
+    lat: 30.0660, lng: 31.2195,
+    instagram: 'eishandmalh', type: 'cafe-restaurant', tier: 2,
+    notes: 'Italian. Strong coffee program.',
+  },
+  {
+    id: '30north-iconia', name: '30 North | Iconia', nameAr: 'ثلاثون نورث - إيكونيا',
+    chainId: '30-north',
+    governorate: 'Cairo', district: 'Zamalek',
+    address: 'Iconia, Zamalek',
+    lat: 30.0682, lng: 31.2202,
+    instagram: '30north.coffee', type: 'roaster', tier: 1,
+    notes: 'Plant milks available. Courtyard setting.',
+  },
+  {
+    id: 'cake-cafe-zamalek', name: 'Cake Cafe - Zamalek', nameAr: 'كيك كافيه',
+    chainId: 'cake-cafe', isHq: true,
+    governorate: 'Cairo', district: 'Zamalek',
+    address: 'Near Gezira Club, Zamalek',
+    lat: 30.0650, lng: 31.2180,
+    instagram: 'cakecafe.eg', type: 'dessert-cafe', tier: 1,
+    notes: 'Original location (2013). Dog-friendly.',
+  },
+  {
+    id: 'holm-zamalek', name: 'Holm', nameAr: 'هولم',
+    governorate: 'Cairo', district: 'Zamalek',
+    address: 'Zamalek (near Cake Cafe)',
+    lat: 30.0658, lng: 31.2183,
+    type: 'cafe-bistro', tier: 2,
+    notes: '"Neighborhood potluck café." Two floors.',
+  },
+  {
+    id: 'nola-zamalek', name: 'Nola Cupcakes - Zamalek', nameAr: 'نولا',
+    governorate: 'Cairo', district: 'Zamalek',
+    address: 'Zamalek',
+    lat: 30.0671, lng: 31.2178,
+    instagram: 'nolacupcakes', type: 'dessert-cafe', tier: 3,
+    notes: 'Dessert-led; basic coffee program.',
+  },
+
+  // ==========================================================================
+  // DOWNTOWN (Cairo Governorate)
+  // ==========================================================================
+  {
+    id: 'sip-tahrir', name: 'Sip - Tahrir', nameAr: 'سيپ - التحرير',
+    chainId: 'sip',
+    governorate: 'Cairo', district: 'Downtown',
+    address: 'Cinema Radio, 24 Talaat Harb, Marouf',
+    lat: 30.0500, lng: 31.2399,
+    instagram: 'sip_eg', type: 'specialty', tier: 1,
+  },
+  {
+    id: 'oldish-downtown', name: 'Oldish', nameAr: 'أولديش',
+    governorate: 'Cairo', district: 'Downtown',
+    address: 'Off Tahrir Square (near AUC)',
+    lat: 30.0467, lng: 31.2360,
+    instagram: 'oldish.eg', type: 'cafe-bistro', tier: 2,
+    notes: 'Student crowd, AUC nearby.',
+  },
+  {
+    id: 'eish-malh-downtown', name: 'Eish & Malh - Downtown',
+    chainId: 'eish-malh',
+    governorate: 'Cairo', district: 'Downtown',
+    address: 'Downtown',
+    lat: 30.0473, lng: 31.2382,
+    instagram: 'eishandmalh', type: 'cafe-restaurant', tier: 2,
+  },
+  {
+    id: 'cafe-corniche-down', name: 'Cafe Corniche', nameAr: 'كافيه كورنيش',
+    governorate: 'Cairo', district: 'Downtown',
+    address: 'InterContinental Semiramis, Corniche El Nile',
+    lat: 30.0388, lng: 31.2326,
+    type: 'cafe-restaurant', tier: 3,
+    notes: 'Hotel café. Unlikely to switch — central IT.',
+  },
+  {
+    id: 'cafe-riche', name: 'Cafe Riche', nameAr: 'كافيه ريش',
+    governorate: 'Cairo', district: 'Downtown',
+    address: '17 Talaat Harb, Bab Al Louq, Qasr El Nil',
+    lat: 30.0481, lng: 31.2370,
+    type: 'cafe-restaurant', tier: 3,
+    notes: 'Historic literary café. Old-school operations.',
+  },
+
+  // ==========================================================================
+  // MAADI (Cairo Governorate)
+  // ==========================================================================
+  {
+    id: 'coffee-corner-maadi', name: 'Coffee Corner', nameAr: 'كوفي كورنر',
+    governorate: 'Cairo', district: 'Maadi',
+    address: '21 Street 233, Maadi',
+    lat: 30.0617, lng: 31.2589,
+    instagram: 'coffeecorner.eg', type: 'cafe-bistro', tier: 1,
+    notes: 'Open 24/7. Serves Illy. Famous cappuccino.',
+  },
+  {
+    id: 'sacks-maadi', name: 'Sacks Specialty Coffee Roasters', nameAr: 'ساكس',
+    governorate: 'Cairo', district: 'Maadi',
+    address: 'Street 233, Maadi',
+    lat: 30.0624, lng: 31.2598,
+    instagram: 'sackseg', phone: '+20 12 87694891',
+    type: 'roaster', tier: 1,
+  },
+  {
+    id: 'notes-maadi', name: 'Notes Specialty Coffee Roasters', nameAr: 'نوتس',
+    governorate: 'Cairo', district: 'Maadi',
+    address: 'Street 300, Maadi',
+    lat: 29.9596, lng: 31.2570,
+    instagram: 'notes.eg', type: 'roaster', tier: 1,
+  },
+  {
+    id: 'villa-sumatra', name: 'Villa Sumatra Coffee Co.', nameAr: 'ڤيلا سومطرة',
+    governorate: 'Cairo', district: 'Maadi',
+    address: 'Maadi',
+    lat: 29.9650, lng: 31.2562,
+    instagram: 'villasumatra', type: 'roaster', tier: 1,
+    notes: 'Direct-trade Indonesian beans.',
+  },
+  {
+    id: 'qahwa-khan-maadi', name: 'El Qahwa Khan', nameAr: 'القهوة خان',
+    governorate: 'Cairo', district: 'Maadi',
+    address: '25 Orabi Street, Maadi',
+    lat: 29.9602, lng: 31.2553,
+    type: 'cafe-bistro', tier: 2,
+    notes: 'Garden setting. Weekend brunches.',
+  },
+  {
+    id: 'yoku-maadi', name: 'YOKU Cafe', nameAr: 'يوكو',
+    governorate: 'Cairo', district: 'Maadi',
+    address: 'Maadi',
+    lat: 29.9612, lng: 31.2580,
+    instagram: 'yoku.eg', type: 'specialty', tier: 1,
+    notes: 'Aesthetic-driven. TikTok-famous.',
+  },
+  {
+    id: 'cafe-greco-maadi', name: 'Café Greco', nameAr: 'كافيه گريكو',
+    governorate: 'Cairo', district: 'Maadi',
+    address: 'Maadi',
+    lat: 29.9595, lng: 31.2541,
+    type: 'cafe-bistro', tier: 2,
+    notes: '20-year landmark. Colombian Americano signature.',
+  },
+  {
+    id: '30north-maadi', name: '30 North - HQ Maadi', nameAr: 'ثلاثون نورث',
+    chainId: '30-north', isHq: true,
+    governorate: 'Cairo', district: 'Maadi',
+    address: '26 Oraby St. from Port Said St., Maadi As Sarayat',
+    lat: 29.9621, lng: 31.2538,
+    instagram: '30north.coffee', website: '30north.coffee',
+    type: 'roaster', tier: 1,
+    notes: 'Roaster HQ. "Largest specialty selection under one roof."',
+  },
+  {
+    id: 'osana-maadi', name: 'Osana Family Wellness Cafe', nameAr: 'أوسانا',
+    governorate: 'Cairo', district: 'Maadi',
+    address: 'Maadi',
+    lat: 29.9582, lng: 31.2556,
+    type: 'cafe-bistro', tier: 2,
+    notes: 'Wellness center + café. Non-dairy options.',
+  },
+  {
+    id: 'roastery-maadi', name: 'Roastery Restaurant & Coffee', nameAr: 'روستري',
+    governorate: 'Cairo', district: 'Maadi',
+    address: '11 Rd. 18, Maadi',
+    lat: 29.9618, lng: 31.2569,
+    type: 'cafe-restaurant', tier: 2,
+  },
+  {
+    id: 'raf-maadi', name: 'RAF - Maadi', nameAr: 'راف - المعادي',
+    chainId: 'raf',
+    governorate: 'Cairo', district: 'Maadi',
+    address: 'Maadi',
+    lat: 29.9612, lng: 31.2533,
+    instagram: 'rafcoffee.eg', type: 'specialty', tier: 1,
+  },
+
+  // ==========================================================================
+  // HELIOPOLIS (Cairo Governorate)
+  // ==========================================================================
+  {
+    id: '929-korba', name: '929 Specialty Coffee', nameAr: '929',
+    governorate: 'Cairo', district: 'Heliopolis',
+    address: '7 Baghdad Street, Korba',
+    lat: 30.0890, lng: 31.3225,
+    instagram: '929specialty', type: 'specialty', tier: 1,
+  },
+  {
+    id: 'shaheen-heliopolis', name: 'Shaheen - Heliopolis', nameAr: 'شاهين - مصر الجديدة',
+    chainId: 'shaheen',
+    governorate: 'Cairo', district: 'Heliopolis',
+    address: '24 Ibrahim El Lakany Street, El Korba',
+    lat: 30.0911, lng: 31.3211,
+    instagram: 'shaheencoffee', website: 'shaheencoffee.com',
+    type: 'roaster', tier: 1,
+  },
+  {
+    id: 'roastery-heliopolis', name: 'Roastery - Heliopolis', nameAr: 'روستري',
+    governorate: 'Cairo', district: 'Heliopolis',
+    address: '5 Samir Mokhtar St., off Nabil El Wakkad St.',
+    lat: 30.0945, lng: 31.3258,
+    type: 'roaster', tier: 2,
+    notes: 'Delivery-only branch.',
+  },
+  {
+    id: 'lebanese-roastery', name: 'Lebanese Roastery', nameAr: 'الروستري اللبنانية',
+    governorate: 'Cairo', district: 'Heliopolis',
+    address: '125 Merghany Street',
+    lat: 30.0915, lng: 31.3270,
+    type: 'roaster', tier: 2,
+  },
+  {
+    id: 'tree-trunk-heliopolis', name: 'Tree Trunk', nameAr: 'تري ترانك',
+    governorate: 'Cairo', district: 'Heliopolis',
+    address: 'Korba, Heliopolis (balcony bistro)',
+    lat: 30.0902, lng: 31.3232,
+    type: 'cafe-bistro', tier: 2,
+    notes: 'Bohemian. Burgers, pizza, pasta + coffee.',
+  },
+  {
+    id: '7fortunes-almaza', name: 'Seven Fortunes - Almaza', nameAr: 'سيڤن فورتشنز',
+    chainId: 'seven-fortunes',
+    governorate: 'Cairo', district: 'Heliopolis',
+    address: 'Beirut, Almaza',
+    lat: 30.0863, lng: 31.3645,
+    instagram: 'sevenfortunes', type: 'roaster', tier: 1,
+  },
+  {
+    id: 'raf-almaza', name: 'RAF - Almaza', nameAr: 'راف - الماظة',
+    chainId: 'raf',
+    governorate: 'Cairo', district: 'Heliopolis',
+    address: 'Almaza',
+    lat: 30.0871, lng: 31.3658,
+    instagram: 'rafcoffee.eg', type: 'specialty', tier: 1,
+    notes: 'Pet-friendly branch.',
+  },
+  {
+    id: 'shaheen-heli-second', name: 'Shaheen Coffee - Korba 2', nameAr: 'شاهين',
+    chainId: 'shaheen',
+    governorate: 'Cairo', district: 'Heliopolis',
+    address: 'Heliopolis Korba (secondary)',
+    lat: 30.0905, lng: 31.3215,
+    type: 'roaster', tier: 1,
+  },
+  {
+    id: 'everyday-heli', name: 'Everyday Roastery - Heliopolis', nameAr: 'إيڤريداي',
+    chainId: 'everyday-roastery',
+    governorate: 'Cairo', district: 'Heliopolis',
+    address: 'Heliopolis (delivery hub)',
+    lat: 30.0890, lng: 31.3300,
+    instagram: 'everyday.roastery.egypt', type: 'roaster', tier: 2,
+    notes: 'Delivery-only via Talabat.',
+  },
+
+  // ==========================================================================
+  // NASR CITY (Cairo Governorate)
+  // ==========================================================================
+  {
+    id: '7fortunes-drive', name: 'Seven Fortunes - The Drive', nameAr: 'سيڤن فورتشنز - ذا درايڤ',
+    chainId: 'seven-fortunes', isHq: true,
+    governorate: 'Cairo', district: 'Nasr City',
+    address: 'The Drive, Nasr City',
+    lat: 30.0626, lng: 31.3445,
+    instagram: 'sevenfortunes', type: 'roaster', tier: 1,
+    notes: 'Flagship for the chain.',
+  },
+  {
+    id: 'shaheen-nasr', name: 'Shaheen - Nasr City', nameAr: 'شاهين - مدينة نصر',
+    chainId: 'shaheen',
+    governorate: 'Cairo', district: 'Nasr City',
+    address: '39 Abbas El Akkad Street, Nasr City',
+    lat: 30.0623, lng: 31.3401,
+    instagram: 'shaheencoffee', type: 'roaster', tier: 1,
+  },
+  {
+    id: 'everyday-nasr', name: 'Everyday Roastery - Nasr City', nameAr: 'إيڤريداي',
+    chainId: 'everyday-roastery',
+    governorate: 'Cairo', district: 'Nasr City',
+    address: 'Nasr City (delivery hub)',
+    lat: 30.0630, lng: 31.3430,
+    type: 'roaster', tier: 2,
+  },
+
+  // ==========================================================================
+  // NEW CAIRO / FIFTH SETTLEMENT (Cairo Governorate)
+  // ==========================================================================
+  {
+    id: 'raf-arabella', name: 'RAF - Arabella Plaza', nameAr: 'راف - أرابيلا',
+    chainId: 'raf',
+    governorate: 'Cairo', district: 'New Cairo',
+    address: 'Arabella Plaza Mall',
+    lat: 30.0144, lng: 31.4310,
+    instagram: 'rafcoffee.eg', type: 'specialty', tier: 1,
+    notes: 'Drive-thru option.',
+  },
+  {
+    id: '20grams', name: '20 Grams', nameAr: 'عشرون جرام',
+    governorate: 'Cairo', district: 'New Cairo',
+    address: 'New Cairo',
+    lat: 30.0188, lng: 31.4256,
+    instagram: '20gramscoffee', type: 'specialty', tier: 1,
+    notes: 'Coconut Latte signature.',
+  },
+  {
+    id: 'brown-nose-o1', name: 'Brown Nose - O1', nameAr: 'براون نوز - أوان',
+    chainId: 'brown-nose', isHq: true,
+    governorate: 'Cairo', district: 'New Cairo',
+    address: 'O1, New Cairo',
+    lat: 30.0211, lng: 31.4221,
+    instagram: 'brownnose.eg', type: 'specialty', tier: 1,
+  },
+  {
+    id: 'brown-nose-waterway', name: 'Brown Nose - Waterway', nameAr: 'براون نوز',
+    chainId: 'brown-nose',
+    governorate: 'Cairo', district: 'New Cairo',
+    address: '5A, Waterway',
+    lat: 30.0091, lng: 31.4309,
+    instagram: 'brownnose.eg', type: 'specialty', tier: 1,
+  },
+  {
+    id: 'brown-nose-rehab', name: 'Brown Nose - Rehab', nameAr: 'براون نوز - الرحاب',
+    chainId: 'brown-nose',
+    governorate: 'Cairo', district: 'New Cairo',
+    address: 'Near El Rehab',
+    lat: 30.0563, lng: 31.4912,
+    instagram: 'brownnose.eg', type: 'specialty', tier: 1,
+    notes: 'Small space — pickup-heavy.',
+  },
+  {
+    id: 'dancing-goat-o1', name: 'Dancing Goat - O1', nameAr: 'دانسنج جوت - أوان',
+    chainId: 'dancing-goat',
+    governorate: 'Cairo', district: 'New Cairo',
+    address: 'O1, New Cairo',
+    lat: 30.0205, lng: 31.4218,
+    instagram: 'dancinggoat.eg', type: 'specialty', tier: 1,
+  },
+  {
+    id: 'dancing-goat-leven', name: 'Dancing Goat - St. Roll', nameAr: 'دانسنج جوت',
+    chainId: 'dancing-goat',
+    governorate: 'Cairo', district: 'New Cairo',
+    address: 'St. Roll, next to Leven Square',
+    lat: 30.0142, lng: 31.4263,
+    instagram: 'dancinggoat.eg', type: 'specialty', tier: 1,
+  },
+  {
+    id: 'dancing-goat-garden8', name: 'Dancing Goat - Garden 8', nameAr: 'دانسنج جوت - جاردن 8',
+    chainId: 'dancing-goat',
+    governorate: 'Cairo', district: 'New Cairo',
+    address: 'Garden 8, 1st settlement',
+    lat: 30.0182, lng: 31.4341,
+    instagram: 'dancinggoat.eg', type: 'specialty', tier: 1,
+  },
+  {
+    id: 'dancing-goat-d5', name: 'Dancing Goat - District 5', nameAr: 'دانسنج جوت - ديستركت 5',
+    chainId: 'dancing-goat',
+    governorate: 'Cairo', district: 'New Cairo',
+    address: 'District 5',
+    lat: 30.0098, lng: 31.4275,
+    instagram: 'dancinggoat.eg', type: 'specialty', tier: 1,
+  },
+  {
+    id: 'social-nox', name: 'Social Specialty - The Nox', nameAr: 'سوشيال - النوكس',
+    chainId: 'social-specialty',
+    governorate: 'Cairo', district: 'New Cairo',
+    address: 'The Nox, New Cairo',
+    lat: 30.0156, lng: 31.4334,
+    instagram: 'socialspeciality', type: 'specialty', tier: 1,
+    notes: 'Online order + 15-min pickup.',
+  },
+  {
+    id: 'social-leven', name: 'Social Specialty - Leven Square', nameAr: 'سوشيال - ليڤن',
+    chainId: 'social-specialty',
+    governorate: 'Cairo', district: 'New Cairo',
+    address: 'Leven Square, New Cairo',
+    lat: 30.0148, lng: 31.4258,
+    instagram: 'socialspeciality', type: 'specialty', tier: 1,
+  },
+  {
+    id: 'koffee-kulture-uvenues', name: 'Koffee Kulture - U-Venues', nameAr: 'كوفي كلتشر',
+    chainId: 'koffee-kulture',
+    governorate: 'Cairo', district: 'New Cairo',
+    address: 'U-Venues Mall, New Cairo',
+    lat: 30.0258, lng: 31.4189,
+    instagram: 'koffeekulture', type: 'specialty', tier: 1,
+    notes: 'Pistachio latte signature.',
+  },
+  {
+    id: 'maasai-newcairo', name: 'MAASAI Cafe', nameAr: 'ماساي',
+    governorate: 'Cairo', district: 'New Cairo',
+    address: 'Northern 90 St., Trivium Square',
+    lat: 30.0281, lng: 31.4772,
+    instagram: 'maasaicafe', website: 'maasaicafe.com',
+    type: 'specialty', tier: 1,
+    notes: 'African specialty coffee focus. Opened Dec 2025.',
+  },
+  {
+    id: 'bascota-garden8', name: 'Bascota', nameAr: 'باسكوتا',
+    governorate: 'Cairo', district: 'New Cairo',
+    address: 'Garden 8, New Cairo',
+    lat: 30.0185, lng: 31.4338,
+    instagram: 'bascota.eg', type: 'specialty', tier: 1,
+    notes: 'Mediterranean aesthetic. Farm-paying brand.',
+  },
+  {
+    id: 'cake-cafe-newcairo', name: 'Cake Cafe - New Cairo', nameAr: 'كيك كافيه',
+    chainId: 'cake-cafe',
+    governorate: 'Cairo', district: 'New Cairo',
+    address: 'New Cairo branch',
+    lat: 30.0167, lng: 31.4290,
+    instagram: 'cakecafe.eg', type: 'dessert-cafe', tier: 2,
+  },
+  {
+    id: 'koffee-kulture-nc2', name: 'Koffee Kulture - New Cairo 2',
+    chainId: 'koffee-kulture',
+    governorate: 'Cairo', district: 'New Cairo',
+    address: 'New Cairo (secondary)',
+    lat: 30.0291, lng: 31.4456,
+    instagram: 'koffeekulture', type: 'specialty', tier: 1,
+  },
+  {
+    id: 'everyday-tagamoa', name: 'Everyday Roastery - Tagamoa', nameAr: 'إيڤريداي',
+    chainId: 'everyday-roastery',
+    governorate: 'Cairo', district: 'New Cairo',
+    address: 'Tagamoa (delivery hub)',
+    lat: 30.0125, lng: 31.4400,
+    type: 'roaster', tier: 2,
+  },
+
+  // ==========================================================================
+  // MADINATY (Cairo Governorate)
+  // ==========================================================================
+  {
+    id: 'better-bitter-madinaty', name: 'Better Bitter', nameAr: 'بتر بيتر',
+    governorate: 'Cairo', district: 'Madinaty',
+    address: 'Madinaty Open Air Mall',
+    lat: 30.1042, lng: 31.6234,
+    instagram: 'betterbitter.eg', type: 'specialty', tier: 1,
+    notes: 'Pastel aesthetic. Brand collabs.',
+  },
+
+  // ==========================================================================
+  // MOHANDESSIN (Giza Governorate)
+  // ==========================================================================
+  {
+    id: 'kanaka-mohandessin', name: 'Kanaka Café', nameAr: 'كناكا',
+    governorate: 'Giza', district: 'Mohandessin',
+    address: 'Amman Square, Mohandessin/Dokki border',
+    lat: 30.0612, lng: 31.2068,
+    type: 'cafe-bistro', tier: 2,
+    notes: 'Reclaimed-wood interior. Mediterranean menu.',
+  },
+  {
+    id: 'cilantro-flagship-mohandessin', name: 'Cilantro - Flagship', nameAr: 'سيلانترو',
+    chainId: 'cilantro',
+    governorate: 'Giza', district: 'Mohandessin',
+    address: "Game'at El Dewal × Syria, Mohandessin",
+    lat: 30.0568, lng: 31.2071,
+    type: 'cafe-restaurant', tier: 3,
+    notes: '100+ branch chain — likely central POS.',
+  },
+  {
+    id: 'everyday-mohandessin', name: 'Everyday Roastery - Mohandessin', nameAr: 'إيڤريداي',
+    chainId: 'everyday-roastery',
+    governorate: 'Giza', district: 'Mohandessin',
+    address: 'Mohandessin (delivery hub)',
+    lat: 30.0625, lng: 31.2050,
+    type: 'roaster', tier: 2,
+  },
+  {
+    id: 'costa-mohandessin', name: 'Costa Coffee - Mohandessin', nameAr: 'كوستا',
+    chainId: 'costa-coffee',
+    governorate: 'Giza', district: 'Mohandessin',
+    address: 'Mohandessin (near Helmy Zamora Stadium)',
+    lat: 30.0598, lng: 31.2089,
+    type: 'cafe-restaurant', tier: 3,
+  },
+
+  // ==========================================================================
+  // DOKKI (Giza Governorate)
+  // ==========================================================================
+  {
+    id: 'vinni-dokki', name: 'Vinni Cafe & Deli', nameAr: 'ڤيني',
+    governorate: 'Giza', district: 'Dokki',
+    address: '22 Hendawi, Dokki',
+    lat: 30.0388, lng: 31.2118,
+    type: 'cafe-bistro', tier: 2,
+    notes: 'Indoor + outdoor. Co-working friendly.',
+  },
+  {
+    id: 'shaheen-dokki', name: 'Shaheen - Dokki', nameAr: 'شاهين - الدقي',
+    chainId: 'shaheen',
+    governorate: 'Giza', district: 'Dokki',
+    address: '25 Wezaret El Zeraa Street, Dokki',
+    lat: 30.0382, lng: 31.2128,
+    instagram: 'shaheencoffee', type: 'roaster', tier: 1,
+  },
+  {
+    id: 'expresso-cafe-dokki', name: 'Expresso Cafe', nameAr: 'إكسبريسو',
+    governorate: 'Giza', district: 'Dokki',
+    address: '1 Abou Bakr El Seddik St., off Mohy El Din Abou El Ezz, Dokki',
+    lat: 30.0405, lng: 31.2122,
+    type: 'cafe-bistro', tier: 2,
+  },
+  {
+    id: 'axia-coffee', name: 'Axia Coffee', nameAr: 'أكسيا',
+    governorate: 'Giza', district: 'Dokki',
+    address: '39 Mohy El Din Abou El Ezz St., Above Toscanini, Dokki',
+    lat: 30.0398, lng: 31.2135,
+    type: 'specialty', tier: 1,
+  },
+  {
+    id: 'inhouse-dokki', name: 'In House Cafe', nameAr: 'إن هاوس',
+    governorate: 'Giza', district: 'Dokki',
+    address: '3 El Messaha St., Dokki',
+    lat: 30.0421, lng: 31.2128,
+    type: 'cafe-bistro', tier: 2,
+  },
+  {
+    id: 'everyday-dokki', name: 'Everyday Roastery - Dokki', nameAr: 'إيڤريداي',
+    chainId: 'everyday-roastery',
+    governorate: 'Giza', district: 'Dokki',
+    address: 'Dokki (delivery hub)',
+    lat: 30.0400, lng: 31.2110,
+    type: 'roaster', tier: 2,
+  },
+
+  // ==========================================================================
+  // SHEIKH ZAYED (Giza Governorate)
+  // ==========================================================================
+  {
+    id: 'social-zayed', name: 'Social Specialty - Sheikh Zayed', nameAr: 'سوشيال - الشيخ زايد',
+    chainId: 'social-specialty', isHq: true,
+    governorate: 'Giza', district: 'Sheikh Zayed',
+    address: 'Sheikh Zayed (original location)',
+    lat: 30.0364, lng: 30.9786,
+    instagram: 'socialspeciality', type: 'specialty', tier: 1,
+    notes: 'Original. Birthplace of the chain.',
+  },
+  {
+    id: 'senses-zayed', name: 'Senses', nameAr: 'سنسز',
+    governorate: 'Giza', district: 'Sheikh Zayed',
+    address: 'Sheikh Zayed',
+    lat: 30.0331, lng: 30.9821,
+    instagram: 'senses.eg', type: 'specialty', tier: 1,
+    notes: 'Started as orange-truck pop-up. Brunch focus.',
+  },
+  {
+    id: 'koffee-kulture-zayed', name: 'Koffee Kulture - Sheikh Zayed',
+    chainId: 'koffee-kulture', isHq: true,
+    governorate: 'Giza', district: 'Sheikh Zayed',
+    address: 'Sheikh Zayed City',
+    lat: 30.0298, lng: 30.9810,
+    instagram: 'koffeekulture', type: 'specialty', tier: 1,
+  },
+  {
+    id: 'cake-cafe-zayed', name: 'Cake Cafe - Sheikh Zayed',
+    chainId: 'cake-cafe',
+    governorate: 'Giza', district: 'Sheikh Zayed',
+    address: 'Swan Lake / El Hay 8, Sheikh Zayed',
+    lat: 30.0410, lng: 30.9740,
+    instagram: 'cakecafe.eg', type: 'dessert-cafe', tier: 1,
+  },
+  {
+    id: 'specialty-bun', name: 'Specialty Būn', nameAr: 'سپشالتي بُن',
+    governorate: 'Giza', district: 'Sheikh Zayed',
+    address: 'Arkan Plaza, Sheikh Zayed',
+    lat: 30.0376, lng: 30.9755,
+    instagram: 'specialty.bun', website: 'specialtybun.com',
+    type: 'specialty', tier: 1,
+    notes: 'Roasted by Cairo Coffee Collective.',
+  },
+  {
+    id: 'shaheen-zayed', name: 'Shaheen - Sheikh Zayed',
+    chainId: 'shaheen',
+    governorate: 'Giza', district: 'Sheikh Zayed',
+    address: 'City Square, South Mehwar El Markazy',
+    lat: 30.0290, lng: 30.9760,
+    instagram: 'shaheencoffee', type: 'roaster', tier: 1,
+  },
+  {
+    id: '7fortunes-zayed', name: 'Seven Fortunes - Sheikh Zayed',
+    chainId: 'seven-fortunes',
+    governorate: 'Giza', district: 'Sheikh Zayed',
+    address: 'Sheikh Zayed',
+    lat: 30.0421, lng: 30.9748,
+    instagram: 'sevenfortunes', type: 'roaster', tier: 1,
+  },
+  {
+    id: 'raf-zayed', name: 'RAF - Sheikh Zayed',
+    chainId: 'raf',
+    governorate: 'Giza', district: 'Sheikh Zayed',
+    address: 'Sheikh Zayed (drive-thru)',
+    lat: 30.0344, lng: 30.9789,
+    instagram: 'rafcoffee.eg', type: 'specialty', tier: 1,
+  },
+  {
+    id: 'raf-zedpark', name: 'RAF - Zed Park',
+    chainId: 'raf',
+    governorate: 'Giza', district: 'Sheikh Zayed',
+    address: 'Zed Park, Gate 03',
+    lat: 30.0489, lng: 30.9912,
+    instagram: 'rafcoffee.eg', type: 'specialty', tier: 1,
+  },
+  {
+    id: 'raf-kov', name: 'RAF - Kov Mall',
+    chainId: 'raf',
+    governorate: 'Giza', district: 'Sheikh Zayed',
+    address: 'Kov Mall',
+    lat: 30.0298, lng: 30.9712,
+    instagram: 'rafcoffee.eg', type: 'specialty', tier: 1,
+  },
+  {
+    id: 'everyday-zayed', name: 'Everyday Roastery - Zayed',
+    chainId: 'everyday-roastery',
+    governorate: 'Giza', district: 'Sheikh Zayed',
+    address: 'Sheikh Zayed (delivery hub)',
+    lat: 30.0382, lng: 30.9772,
+    type: 'roaster', tier: 2,
+  },
+
+  // ==========================================================================
+  // 6 OCTOBER (Giza Governorate)
+  // ==========================================================================
+  {
+    id: '7fortunes-6oct', name: 'Seven Fortunes - 6 October',
+    chainId: 'seven-fortunes',
+    governorate: 'Giza', district: '6 October',
+    address: '6 October City',
+    lat: 29.9685, lng: 30.9270,
+    instagram: 'sevenfortunes', type: 'roaster', tier: 1,
+  },
+  {
+    id: 'cake-cafe-6oct', name: 'Cake Cafe - 6 October',
+    chainId: 'cake-cafe',
+    governorate: 'Giza', district: '6 October',
+    address: '6 October City',
+    lat: 29.9711, lng: 30.9298,
+    instagram: 'cakecafe.eg', type: 'dessert-cafe', tier: 1,
+  },
+
+  // ==========================================================================
+  // GIZA OTHER (museum / Pyramids area)
+  // ==========================================================================
+  {
+    id: '30north-gem', name: '30 North - Grand Egyptian Museum',
+    chainId: '30-north',
+    governorate: 'Giza', district: 'Giza Other',
+    address: 'Grand Egyptian Museum (GEM), Giza',
+    lat: 29.9956, lng: 31.1192,
+    instagram: '30north.coffee', type: 'specialty', tier: 1,
+    notes: 'High-traffic museum location (opened Nov 2025).',
+  },
+];
